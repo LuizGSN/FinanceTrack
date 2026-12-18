@@ -1,29 +1,19 @@
-# FinanceTrack
+# FinanceTrack — Controle financeiro pessoal fullstack
 
-> Aplicação fullstack de controle financeiro pessoal com dashboard, CRUD de transações e análise de gastos.
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react) ![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=node.js) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=for-the-badge&logo=tailwindcss) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker) ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=node.js)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql)
-![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=for-the-badge&logo=tailwindcss)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+Aplicação fullstack de controle financeiro pessoal com dashboard, CRUD de transações, análise de gastos e controle de investimentos.
+
+**Demonstração online:** https://financetrack-rust.vercel.app
 
 ## ✨ Funcionalidades
 
-- **Autenticacao** - registro, login, sessao com JWT e alteracao de senha autenticada
+- **Autenticação** - registro, login, sessão com JWT e alteração de senha autenticada
 - **CRUD completo** — criar, editar e excluir receitas e despesas
 - **Filtros por período** — intervalo de datas e tipo (receita/despesa)
 - **Dashboard interativo** — resumo com receitas, despesas e saldo em tempo real
 - **Analytics** — gráficos de pizza, barras e linhas com Recharts
 - **Análise de perfil** — insights automáticos sobre hábitos financeiros
-
-## 🖥️ Demonstração
-
-<img width="1916" height="960" alt="image" src="https://github.com/user-attachments/assets/15fb9d80-0c65-49b9-8d73-17eb0516c170" />
-<img width="1914" height="960" alt="image" src="https://github.com/user-attachments/assets/3890137b-384c-402b-a65e-fcd9f3f7786e" />
-<img width="1912" height="898" alt="image" src="https://github.com/user-attachments/assets/8a813631-514b-4f57-9e04-9439cb3756de" />
-
-
 
 ## 🛠️ Tecnologias
 
@@ -34,13 +24,43 @@
 | Tailwind CSS | JWT + bcrypt | Git |
 | Recharts | Helmet + rate-limit | |
 
-## 📋 Pré-requisitos
+## 🖥️ Demonstração
+
+<img width="1916" height="960" alt="image" src="https://github.com/user-attachments/assets/15fb9d80-0c65-49b9-8d73-17eb0516c170" />
+<img width="1914" height="960" alt="image" src="https://github.com/user-attachments/assets/3890137b-384c-402b-a65e-fcd9f3f7786e" />
+<img width="1912" height="898" alt="image" src="https://github.com/user-attachments/assets/8a813631-514b-4f57-9e04-9439cb3756de" />
+
+### Conta demo
+
+Para limpar todos os usuarios e dados do banco configurado no `.env` e recriar uma conta demo:
+
+```bash
+cd backend
+npm run reset:demo
+```
+
+Credenciais padrao:
+- Email: `demo@financetrack.app`
+- Senha: `demo123456`
+
+Voce pode alterar esses dados com `DEMO_USER_NAME`, `DEMO_USER_EMAIL` e `DEMO_USER_PASSWORD` no `.env`.
+
+Para limpar tudo sem criar conta demo:
+
+```bash
+cd backend
+npm run reset:empty
+```
+
+## 🚀 Como rodar
+
+### Pré-requisitos
 
 - Node.js >= 20
 - PostgreSQL >= 17
 - npm
 
-## 🚀 Instalação
+### Instalação
 
 ### 1. Clone o repositório
 
@@ -80,38 +100,14 @@ npm run dev
 ```
 
 O app estará disponível em `http://localhost:5173`.
-
-## 🐳 Rodar com Docker
+### Rodar com Docker
 
 ```bash
 docker compose up --build
 ```
 
 Tudo sobe em um comando: PostgreSQL, backend e frontend. Acesse `http://localhost`.
-
-## Conta Demo
-
-Para limpar todos os usuarios e dados do banco configurado no `.env` e recriar uma conta demo:
-
-```bash
-cd backend
-npm run reset:demo
-```
-
-Credenciais padrao:
-- Email: `demo@financetrack.app`
-- Senha: `demo123456`
-
-Voce pode alterar esses dados com `DEMO_USER_NAME`, `DEMO_USER_EMAIL` e `DEMO_USER_PASSWORD` no `.env`.
-
-Para limpar tudo sem criar conta demo:
-
-```bash
-cd backend
-npm run reset:empty
-```
-
-## 📁 Estrutura do Projeto
+## 📁 Estrutura do projeto
 
 ```
 FinanceTrack/
@@ -158,7 +154,7 @@ FinanceTrack/
             └── TransactionForm.jsx # Modal de criação/edição
 ```
 
-## 🔌 API Endpoints
+## 🔌 API
 
 ### Autenticação
 
@@ -190,6 +186,12 @@ FinanceTrack/
 
 > **Compatibilidade regressiva:** Rotas sem `/api/v1/` também funcionam (`/auth`, `/transactions`).
 
+## 🧪 Testes
+
+- **Jest** no backend, com testes de validadores
+- **Vitest + React Testing Library** no frontend
+- Cobertura de testes em utilitários e validações
+
 ## 🔒 Segurança
 
 - Senhas com **bcrypt 12 rounds** (async, sem bloquear event loop)
@@ -205,8 +207,8 @@ FinanceTrack/
 - **Validação de token** ao recarregar a página via `/auth/me`
 - Headers de segurança: HSTS, X-Content-Type-Options, X-Frame-Options, CSP
 - **Logging estruturado** com Winston (erros, warn, info, http, debug)
-- Alteracao de senha protegida por JWT e validacao da senha atual
-- O projeto nao depende de SMTP, confirmacao de e-mail ou recuperacao por e-mail
+- Alteração de senha protegida por JWT e validação da senha atual
+- O projeto não depende de SMTP, confirmação de e-mail ou recuperação por e-mail
 
 ## 🌐 Deploy
 
@@ -229,9 +231,9 @@ FinanceTrack/
 
 ---
 
-## 🚀 V1.1.0 — Melhorias Implementadas
+## 📋 Changelog
 
-### Testes Automatizados
+### V1.1.0 — Testes automatizados
 - **Jest** no backend com testes de validadores
 - **Vitest + React Testing Library** no frontend
 - Cobertura de testes em utilitários e validações
@@ -280,8 +282,6 @@ FinanceTrack/
 
 ---
 
-## 📋 Changelog
-
 ### v1.3.0 — Refatoração Completa (Abril 2026)
 
 #### Backend
@@ -308,7 +308,6 @@ FinanceTrack/
 - **Empty state:** Dashboard mostra mensagem quando não há transações
 
 ---
-
 ## 📝 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
@@ -316,3 +315,9 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para de
 ---
 
 Desenvolvido por [Luiz Gonzaga](https://github.com/LuizGSN) — Estudante de Análise e Desenvolvimento de Sistemas
+
+## 👨‍💻 Autor
+
+Desenvolvido por **LuizGSN** — Suporte Técnico & Desenvolvimento Full Stack.
+
+[Portfólio](https://portfolio-luizgsn.vercel.app) · [GitHub](https://github.com/LuizGSN) · [LinkedIn](https://www.linkedin.com/in/luizgsn/)
